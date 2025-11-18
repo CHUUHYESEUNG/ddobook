@@ -33,6 +33,7 @@
       "bundleIdentifier": "com.ddobook.app",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "또북이 사진 갤러리에 접근하여 책 표지와 내용 사진을 저장합니다.",
+        "NSPhotoLibraryAddUsageDescription": "또북이 독서카드를 갤러리에 저장합니다.",
         "NSCameraUsageDescription": "또북이 카메라에 접근하여 책 표지와 내용 사진을 촬영합니다."
       }
     },
@@ -44,6 +45,8 @@
       },
       "permissions": [
         "READ_MEDIA_IMAGES",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
         "CAMERA"
       ]
     }

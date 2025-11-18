@@ -12,6 +12,7 @@ export default function RootLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="add-book" />
       <Stack.Screen name="book/[id]" />
+      <Stack.Screen name="create-quote" />
     </Stack>
   );
 }

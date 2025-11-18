@@ -19,10 +19,11 @@ export const BookDetailScreen: React.FC = () => {
   const params = useLocalSearchParams();
   const bookId = params.id as string;
 
-  const { getBookById, deleteBook } = useBooksStore();
+  const { getBookById, deleteBook, getQuotesByBookId, deleteQuote } = useBooksStore();
   const [book, setBook] = useState<Book | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [selectedPhotoForQuote, setSelectedPhotoForQuote] = useState<string | null>(null);
 
   useEffect(() => {
     if (bookId) {
@@ -73,6 +74,44 @@ export const BookDetailScreen: React.FC = () => {
   const handleImagePress = (index: number) => {
     setSelectedImageIndex(index);
     setModalVisible(true);
+  };
+
+  const handleCreateQuoteFromPhoto = (photoUri: string) => {
+    Alert.alert('독서카드 만들기', '이 사진으로 독서카드를 만드시겠습니까?', [
+      {
+        text: '취소',
+        style: 'cancel',
+      },
+      {
+        text: '만들기',
+        onPress: () => {
+          router.push(`/create-quote?bookId=${bookId}&imageUri=${encodeURIComponent(photoUri)}`);
+        },
+      },
+    ]);
+  };
+
+  const handleDeleteQuote = (quoteId: string) => {
+    Alert.alert('독서카드 삭제', '이 독서카드를 삭제하시겠습니까?', [
+      {
+        text: '취소',
+        style: 'cancel',
+      },
+      {
+        text: '삭제',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteQuote(bookId, quoteId);
+            const updatedBook = getBookById(bookId);
+            setBook(updatedBook || null);
+            Alert.alert('성공', '독서카드가 삭제되었습니다.');
+          } catch (error) {
+            Alert.alert('오류', '삭제하는 중 오류가 발생했습니다.');
+          }
+        },
+      },
+    ]);
   };
 
   const renderRating = () => {
@@ -156,9 +195,58 @@ export const BookDetailScreen: React.FC = () => {
 
         {/* Content Photos */}
         <View className="mb-6">
-          <Text className="text-base font-semibold text-gray-900 mb-4">내용 사진</Text>
-          <ImageGrid images={book.photos} onImagePress={handleImagePress} />
+          <View className="flex-row items-center justify-between mb-4">
+            <Text className="text-base font-semibold text-gray-900">내용 사진</Text>
+            {book.photos.length > 0 && (
+              <Text className="text-xs text-gray-500">사진을 길게 눌러 독서카드 만들기</Text>
+            )}
+          </View>
+          <ImageGrid
+            images={book.photos}
+            onImagePress={handleImagePress}
+            onImageLongPress={(index, uri) => handleCreateQuoteFromPhoto(uri)}
+          />
         </View>
+
+        {/* 독서카드 */}
+        {book.quotes && book.quotes.length > 0 && (
+          <View className="mb-6">
+            <Text className="text-base font-semibold text-gray-900 mb-4">
+              독서카드 ({book.quotes.length})
+            </Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <View className="flex-row gap-3">
+                {book.quotes.map((quote) => (
+                  <TouchableOpacity
+                    key={quote.id}
+                    onPress={() =>
+                      router.push(
+                        `/create-quote?bookId=${bookId}&quoteId=${quote.id}`
+                      )
+                    }
+                    onLongPress={() => handleDeleteQuote(quote.id)}
+                    className="w-64 bg-white rounded-lg shadow-md overflow-hidden"
+                    activeOpacity={0.7}
+                  >
+                    <View className="p-4">
+                      <Text className="text-gray-700 leading-6" numberOfLines={5}>
+                        "{quote.text}"
+                      </Text>
+                      <View className="mt-3 pt-3 border-t border-gray-200">
+                        <Text className="text-xs text-gray-500">
+                          {quote.template === 'minimal' && '◻️ 미니멀'}
+                          {quote.template === 'vintage' && '📜 빈티지'}
+                          {quote.template === 'modern' && '⚡ 모던'}
+                          {quote.template === 'instagram' && '📸 인스타'}
+                        </Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+          </View>
+        )}
       </ScrollView>
 
       {/* Full Screen Image Modal */}

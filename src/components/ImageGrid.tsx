@@ -4,9 +4,14 @@ import { View, Image, TouchableOpacity, Text } from 'react-native';
 interface ImageGridProps {
   images: string[];
   onImagePress: (index: number) => void;
+  onImageLongPress?: (index: number, uri: string) => void;
 }
 
-export const ImageGrid: React.FC<ImageGridProps> = ({ images, onImagePress }) => {
+export const ImageGrid: React.FC<ImageGridProps> = ({
+  images,
+  onImagePress,
+  onImageLongPress,
+}) => {
   if (!images || images.length === 0) {
     return (
       <View className="bg-gray-100 rounded-lg p-8 items-center justify-center">
@@ -21,6 +26,7 @@ export const ImageGrid: React.FC<ImageGridProps> = ({ images, onImagePress }) =>
         <TouchableOpacity
           key={`image-${index}`}
           onPress={() => onImagePress(index)}
+          onLongPress={() => onImageLongPress?.(index, uri)}
           className="w-1/3 p-1"
           activeOpacity={0.7}
         >

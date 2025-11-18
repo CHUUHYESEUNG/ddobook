@@ -13,8 +13,12 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.0.0",
     "expo": "^54.0.0",
+    "expo-file-system": "^18.0.0",
+    "expo-image-manipulator": "^13.0.0",
     "expo-image-picker": "~16.0.5",
+    "expo-media-library": "^17.0.0",
     "expo-router": "~4.0.0",
+    "expo-sharing": "^13.0.0",
     "expo-status-bar": "~3.0.8",
     "nativewind": "^4.1.23",
     "react": "19.1.0",
@@ -22,7 +26,9 @@
     "react-native-reanimated": "~4.1.1",
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "4.6.0",
+    "react-native-view-shot": "^3.8.0",
     "react-native-worklets": "0.5.1",
+    "tesseract.js": "^5.1.1",
     "zustand": "^5.0.2"
   },
   "devDependencies": {
