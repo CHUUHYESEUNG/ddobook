@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.0.0",
+    "ajv": "^8.17.1",
     "expo": "^54.0.0",
     "expo-file-system": "^18.0.0",
     "expo-image-manipulator": "^13.0.0",
@@ -38,8 +39,8 @@
     "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.1.2",
     "prettier": "^3.2.5",
-    "tailwindcss": "^3.4.0",
     "prettier-plugin-tailwindcss": "^0.5.11",
+    "tailwindcss": "^3.4.0",
     "typescript": "~5.9.2"
   },
   "main": "expo-router/entry",
