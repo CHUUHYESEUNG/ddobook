@@ -12,7 +12,10 @@
       "tsconfigPaths": true
     },
 
-    "plugins": [],
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "ddobook",
 
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -26,13 +29,23 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ddobook.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "또북이 사진 갤러리에 접근하여 책 표지와 내용 사진을 저장합니다.",
+        "NSCameraUsageDescription": "또북이 카메라에 접근하여 책 표지와 내용 사진을 촬영합니다."
+      }
     },
     "android": {
+      "package": "com.ddobook.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "CAMERA"
+      ]
     }
   }
 }
